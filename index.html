@@ -26,6 +26,8 @@
   .sample { display:flex; flex-direction:column; gap:4px; padding:10px 0; border-top:1px solid #eee; }
   .sample:first-of-type { border-top:none; }
   .sample span { font-size:14px; color:var(--muted); }
+  .sample audio { width:100%; height:36px; margin-top:4px; }
+  #samples { max-height:460px; overflow-y:auto; }
   audio { width:100%; }
   section { padding:48px 0; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -74,9 +76,19 @@
     <p class="small">Paiement sécurisé par Stripe · Livraison par e-mail · Chanson créée avec l'aide de l'intelligence artificielle et vérifiée par notre équipe</p>
   </div>
   <div class="player">
-    <h3>Écoutez des exemples</h3>
+    <h3>Écoutez 9 exemples</h3>
     <p class="small" style="margin-top:0">Chansons de démonstration créées par nos soins, avec des prénoms fictifs.</p>
-    <div id="samples"><p class="small">Nos premiers extraits sont en cours de mixage et arrivent très vite. En attendant, lisez ci-dessous un extrait de paroles écrit pour une commande type.</p></div>
+    <div id="samples">
+      <div class="sample"><b>Jeanne, la plus grande des grands</b><span>Pour une grand-mère · chanson française</span><audio controls preload="none" src="audio/jeanne.mp3"></audio></div>
+      <div class="sample"><b>Papa Marc</b><span>Pour un papa · pop rock</span><audio controls preload="none" src="audio/papa-marc.mp3"></audio></div>
+      <div class="sample"><b>Sophie, maman</b><span>Pour une maman · ballade piano</span><audio controls preload="none" src="audio/sophie.mp3"></audio></div>
+      <div class="sample"><b>Léa et Thomas, dix ans</b><span>Pour un couple · ballade en duo</span><audio controls preload="none" src="audio/lea-et-thomas.mp3"></audio></div>
+      <div class="sample"><b>Camille, ma meilleure amie</b><span>Pour une amie · disco pop</span><audio controls preload="none" src="audio/camille.mp3"></audio></div>
+      <div class="sample"><b>Le premier Noël de Nino</b><span>Pour un bébé · berceuse</span><audio controls preload="none" src="audio/nino.mp3"></audio></div>
+      <div class="sample"><b>Hugo, mon frère</b><span>Pour un frère · rap</span><audio controls preload="none" src="audio/hugo.mp3"></audio></div>
+      <div class="sample"><b>Papi Robert</b><span>Pour un grand-père · guinguette</span><audio controls preload="none" src="audio/papi-robert.mp3"></audio></div>
+      <div class="sample"><b>Nos 30 ans, Martine et Gérard</b><span>Pour des noces de perle · jazz</span><audio controls preload="none" src="audio/martine-et-gerard.mp3"></audio></div>
+    </div>
   </div>
 </div>
 
