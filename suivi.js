@@ -3,8 +3,7 @@
   var PIXEL_ID = '1419830411223943';
   var KEY = 'rc_consent';            // 'oui' | 'non', conservé 6 mois
   var SIX_MONTHS = 183 * 864e5;
-  var OFF = Date.now() < Date.parse('2026-12-13T23:59:00+01:00') ? 5 : 0; // offre de Noël
-  var PRICES = { essentielle: 29 - OFF, duo: 39 - OFF, emotion: 49 - OFF };
+  var PRICES = { essentielle: 29, duo: 39, emotion: 49 };
   var LINKS = { aFa28tc7u0ka7CifWFgfu00: 'essentielle', gfu01: 'duo', gfu02: 'emotion' };
 
   function read() {
