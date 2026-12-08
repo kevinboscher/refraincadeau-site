@@ -12,7 +12,7 @@
     var n = parseInt(el.textContent, 10);
     if (n) el.innerHTML = '<s style="font-size:.55em;opacity:.55;font-weight:400">' + n + ' €</s> ' + (n - OFF) + ' €';
   });
-  document.querySelectorAll('.badge, .stick .btn').forEach(function (el) { el.textContent = cut(el.textContent); });
+  document.querySelectorAll('.badge, a[href="#tarifs"]').forEach(function (el) { el.textContent = cut(el.textContent); });
   var d = document.querySelector('.deadline');
   if (d) d.innerHTML = '<strong>Offre de Noël : 5 € offerts sur toutes les formules jusqu\'à dimanche 13 décembre minuit.</strong> Remise déjà appliquée au paiement. Livraison garantie avant le réveillon.';
 })();
