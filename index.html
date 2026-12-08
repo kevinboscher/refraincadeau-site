@@ -14,7 +14,7 @@
   header .wrap { display:flex; justify-content:space-between; align-items:center; }
   .logo { font-weight:800; font-size:20px; color:var(--green); letter-spacing:-.3px; }
   .badge { background:var(--red); color:#fff; font-size:13px; padding:6px 12px; border-radius:999px; }
-  .hero { padding:48px 0 32px; display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; }
+  .hero { padding:28px 0 32px; display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:start; }
   h1 { font-size:44px; line-height:1.1; margin:0 0 16px; letter-spacing:-1px; }
   h2 { font-size:30px; margin:0 0 20px; letter-spacing:-.5px; }
   .lead { font-size:19px; color:var(--muted); margin:0 0 24px; }
@@ -58,7 +58,7 @@
   .proof div { background:#fff; border-radius:14px; padding:16px; font-size:15px; }
   .proof b { display:block; font-size:17px; margin-bottom:4px; }
   @media (max-width:800px) { .two, .proof { grid-template-columns:1fr; } }
-  @media (max-width:800px) { .hero, .steps, .prices { grid-template-columns:1fr; } h1 { font-size:34px; } }
+  @media (max-width:800px) { .hero, .steps, .prices { grid-template-columns:1fr; } h1 { font-size:30px; } .hero { padding-top:18px; } }
 </style>
 </head>
 <body>
@@ -73,8 +73,8 @@
 <div class="wrap hero">
   <div>
     <h1>Offrez une chanson qui ne parle que de lui, d'elle, de vous.</h1>
+    <a class="btn" style="margin-bottom:18px" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander ma chanson · 29 €</a>
     <p class="lead">Racontez-nous vos souvenirs, ses petites manies, vos mots à vous. Nous en faisons une vraie chanson, avec son prénom dans le refrain, livrée en MP3 en 24 à 48 h. Le cadeau qui fait pleurer (de joie) sous le sapin.</p>
-    <a class="btn" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander ma chanson · 29 €</a>
     <p class="small" style="margin-top:12px"><a href="#tarifs">Voir les 3 formules (29 €, 39 €, 49 €)</a> · Livrée en 48 h, ou en 24 h dès 39 €</p>
     <p class="small">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
     <p class="small">Paiement sécurisé par Stripe · Livraison par e-mail · Chanson créée avec l'aide de l'intelligence artificielle et vérifiée par notre équipe</p>
