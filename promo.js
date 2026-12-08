@@ -9,11 +9,11 @@
     if (!n) return;
     var p = document.createElement('div');
     p.style.cssText = 'font-size:.9rem;color:#b3261e;font-weight:600;margin:-2px 0 8px';
-    p.textContent = 'Prix de Noël jusqu\'à dimanche, ensuite ' + (n + UP) + ' €';
+    p.textContent = n + ' € jusqu\'à dimanche minuit. Lundi, ' + (n + UP) + ' €';
     el.insertAdjacentElement('afterend', p);
   });
   var d = document.querySelector('.deadline');
-  if (d) d.innerHTML = '<strong>Prix de Noël : dès 29 € jusqu\'à dimanche 13 décembre minuit, ensuite 34 €.</strong> Livraison garantie avant le réveillon.';
+  if (d) d.innerHTML = '<strong>Prix de Noël : 29 € jusqu\'à dimanche 13 décembre minuit. Lundi, le prix passe à 34 €.</strong> Livraison garantie avant le réveillon.';
 
   // Compte à rebours réel jusqu'à la hausse, sous chaque bouton d'achat principal.
   var END = Date.parse('2026-12-13T23:59:00+01:00');
@@ -30,7 +30,11 @@
     if (ms <= 0) { spots.forEach(function (p) { p.remove(); }); return; }
     var j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3);
     var t = (j ? j + ' j ' : '') + h + ' h ' + (m < 10 ? '0' : '') + m + ' min ' + (sec < 10 ? '0' : '') + sec + ' s';
-    spots.forEach(function (p) { p.textContent = '5 € de moins qu\'à partir de lundi. Il reste ' + t + '.'; });
+    spots.forEach(function (p) {
+      p.textContent = p.previousElementSibling && p.previousElementSibling.tagName === 'H2'
+        ? 'Prix de Noël jusqu\'à dimanche minuit. Lundi, chaque formule augmente de 5 €. Plus que ' + t + ' à ce prix.'
+        : '29 € jusqu\'à dimanche minuit. Lundi, 34 €. Plus que ' + t + ' à ce prix.';
+    });
     setTimeout(tick, 1000);
   }
   tick();
