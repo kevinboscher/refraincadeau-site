@@ -20,6 +20,8 @@
   .lead { font-size:19px; color:var(--muted); margin:0 0 24px; }
   .btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:700; padding:16px 26px; border-radius:12px; font-size:17px; }
   .btn:hover { filter:brightness(1.08); }
+  .stick { display:none; }
+  @media (max-width:760px) { .stick { display:block; position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; padding:10px 14px; box-shadow:0 -4px 16px rgba(0,0,0,.12); text-align:center; } .stick .btn { display:block; padding:13px 10px; } body { padding-bottom:72px; } }
   .small { font-size:14px; color:var(--muted); margin-top:10px; }
   .player { background:#fff; border-radius:18px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.07); }
   .player h3 { margin:0 0 12px; font-size:16px; }
@@ -72,7 +74,9 @@
   <div>
     <h1>Offrez une chanson qui ne parle que de lui, d'elle, de vous.</h1>
     <p class="lead">Racontez-nous vos souvenirs, ses petites manies, vos mots à vous. Nous en faisons une vraie chanson, avec son prénom dans le refrain, livrée en MP3 en 24 à 48 h. Le cadeau qui fait pleurer (de joie) sous le sapin.</p>
-    <a class="btn" href="#tarifs">Créer ma chanson</a>
+    <a class="btn" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander ma chanson · 29 €</a>
+    <p class="small" style="margin-top:12px"><a href="#tarifs">Voir les 3 formules (29 €, 39 €, 49 €)</a> · Livrée en 48 h, ou en 24 h dès 39 €</p>
+    <p class="small">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
     <p class="small">Paiement sécurisé par Stripe · Livraison par e-mail · Chanson créée avec l'aide de l'intelligence artificielle et vérifiée par notre équipe</p>
   </div>
   <div class="player">
@@ -89,6 +93,9 @@
       <div class="sample"><b>Papi Robert</b><span>Pour un grand-père · guinguette</span><audio controls preload="none" src="audio/papi-robert.mp3"></audio></div>
       <div class="sample"><b>Nos 30 ans, Martine et Gérard</b><span>Pour des noces de perle · jazz</span><audio controls preload="none" src="audio/martine-et-gerard.mp3"></audio></div>
     </div>
+    <p style="text-align:center;margin:18px 0 0"><a class="btn" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander la mienne · 29 €</a></p>
+    <p class="small" style="text-align:center"><a href="#tarifs">ou comparer les 3 formules</a></p>
+    <p class="small" style="text-align:center">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
   </div>
 </div>
 
@@ -182,5 +189,6 @@ et pour nous tu restes la plus grande des grands.</em></div>
   <p><a href="cgv.html">Conditions générales de vente</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   <p>Chansons créées avec l'aide de l'intelligence artificielle et vérifiées par un humain.</p>
 </div></footer>
+<div class="stick"><a class="btn" href="#tarifs">Commander · dès 29 €</a></div>
 </body>
 </html>
