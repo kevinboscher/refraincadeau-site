@@ -43,7 +43,7 @@
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
   .card { background:#fff; border-radius:16px; padding:22px; }
   .num { display:inline-flex; width:32px; height:32px; border-radius:50%; background:var(--green); color:#fff; align-items:center; justify-content:center; font-weight:700; margin-bottom:10px; }
-  .prices { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .prices { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:760px; }
   .price { background:#fff; border-radius:16px; padding:26px; border:2px solid transparent; display:flex; flex-direction:column; }
   .price.best { border-color:var(--red); }
   .price .amount { font-size:38px; font-weight:800; margin:6px 0; }
@@ -71,7 +71,7 @@
 </head>
 <body>
 
-<div class="deadline">Commandez jusqu'au 23 décembre pour une livraison garantie avant le réveillon, et le 24 jusqu'à 14 h avec l'option dernière minute.</div>
+<div class="deadline">Commandez jusqu'au 23 décembre pour une livraison garantie avant le réveillon, et même le 24 décembre jusqu'à 14 h.</div>
 
 <header><div class="wrap">
   <div class="logo"><img src="logo.svg" alt="" width="36" height="36">Refrain Cadeau</div>
@@ -87,7 +87,7 @@
       <li>Écrite avec vos souvenirs, joyeuse ou tendre, à vous de choisir</li>
       <li>Pas ravi ? Nous corrigeons gratuitement, sinon nous remboursons</li>
     </ul>
-    <p class="small" style="margin-top:12px"><a href="#tarifs">Voir les 3 formules (29 €, 39 €, 49 €)</a> · Commande après 20 h : livrée le lendemain matin. Délai garanti : 24 h</p>
+    <p class="small" style="margin-top:12px"><a href="#tarifs">Voir les 2 formules (29 €, 39 €)</a> · Commande après 20 h : livrée le lendemain matin. Délai garanti : 24 h</p>
     <p class="small">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
     <p class="small">Paiement sécurisé par Stripe · Livraison par e-mail · Chanson créée avec l'aide de l'intelligence artificielle · Retouche gratuite ou remboursement</p>
   </div>
@@ -113,7 +113,7 @@
     </div>
     </details>
     <p style="text-align:center;margin:18px 0 0"><a class="btn" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander la mienne · 29 €</a></p>
-    <p class="small" style="text-align:center"><a href="#tarifs">ou comparer les 3 formules</a></p>
+    <p class="small" style="text-align:center"><a href="#tarifs">ou comparer les 2 formules</a></p>
     <p class="small" style="text-align:center">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
   </div>
 </div>
@@ -142,14 +142,8 @@
       <ul><li>Tout l'Essentielle</li><li>Livraison le jour même, traitée en priorité</li><li>2 versions au choix</li><li>Une retouche des paroles offerte</li></ul>
       <a class="btn" href="https://buy.stripe.com/4gMbJ31sQ5Eu5ua11Lgfu01">Commander</a>
     </div>
-    <div class="price">
-      <div class="tag">Émotion</div>
-      <div class="amount">49 €</div>
-      <ul><li>Tout ce que contient la 39 €</li><li>Vidéo avec paroles et vos photos</li><li>Prête à partager sur WhatsApp</li><li>Option dernière minute le 24 décembre</li></ul>
-      <a class="btn" href="https://buy.stripe.com/5kQ6oJ9Zm3wm1dU11Lgfu02">Commander</a>
-    </div>
   </div>
-  <p class="small">Prix TTC, TVA incluse. Vous nous racontez votre histoire directement sur la page de paiement sécurisée. Nous vous écrivons ensuite si besoin, et pour la formule 49 € nous vous demandons vos photos par e-mail.</p>
+  <p class="small">Prix TTC, TVA incluse. Vous nous racontez votre histoire directement sur la page de paiement sécurisée. Nous vous écrivons ensuite si besoin.</p>
   <p class="small">En commandant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a>. La création de votre chanson commence dès le paiement : vous demandez son exécution immédiate et renoncez à votre droit de rétractation. En cas d'erreur de notre part, nous corrigeons ou nous remboursons.</p>
 </div></section>
 
@@ -180,7 +174,6 @@ mais on rit quand même, c'est ça le bonheur.</div>
       <li>Le MP3 de la chanson complète (1 min 30 à 2 minutes)</li>
       <li>Les paroles en PDF</li>
       <li>La carte cadeau à imprimer ou à envoyer par message, avec un QR code</li>
-      <li>Avec la formule 49 € : la vidéo avec les paroles et vos photos</li>
     </ul>
   </div>
 </div></section>
@@ -200,8 +193,8 @@ mais on rit quand même, c'est ça le bonheur.</div>
   <h2>Questions fréquentes</h2>
   <details><summary>Est-ce vraiment une chanson unique ?</summary><p>Oui. Les paroles sont écrites à partir de ce que vous nous racontez, et la musique est composée pour votre commande. Aucune chanson n'est réutilisée.</p></details>
   <details><summary>Qui chante ?</summary><p>La voix et la musique sont générées avec l'aide de l'intelligence artificielle, à partir de paroles écrites pour vous. Si un prénom est mal prononcé ou si un passage ne vous plaît pas, nous corrigeons gratuitement. Nous le disons clairement, parce que c'est ce qui nous permet de livrer en 24 h à ce prix.</p></details>
-  <details><summary>Et si le résultat ne me plaît pas ?</summary><p>Vous recevez deux versions avec les formules à 39 € et 49 €, et une retouche des paroles est offerte. Si un prénom est mal prononcé, nous corrigeons gratuitement.</p></details>
-  <details><summary>Arrivera-t-elle avant Noël ?</summary><p>Tout est livré par e-mail. Commandez jusqu'au 23 décembre pour une livraison garantie avant le réveillon, ou le 24 avant 14 h avec la formule 49 €.</p></details>
+  <details><summary>Et si le résultat ne me plaît pas ?</summary><p>Vous recevez deux versions avec la formule à 39 €, et une retouche des paroles est offerte. Si un prénom est mal prononcé, nous corrigeons gratuitement.</p></details>
+  <details><summary>Arrivera-t-elle avant Noël ?</summary><p>Tout est livré par e-mail. Commandez jusqu'au 23 décembre pour une livraison garantie avant le réveillon, ou même le 24 décembre avant 14 h.</p></details>
   <details><summary>Puis-je la partager sur les réseaux ?</summary><p>Oui, pour un usage personnel : l'offrir, la diffuser en famille, la publier sur vos réseaux. L'usage commercial n'est pas inclus.</p></details>
 </div></section>
 
