@@ -30,6 +30,11 @@
   .sample span { font-size:14px; color:var(--muted); }
   .sample audio { width:100%; height:36px; margin-top:4px; }
   #samples { max-height:460px; overflow-y:auto; }
+  .ticks { list-style:none; padding:0; margin:0 0 6px; font-size:17px; }
+  .ticks li { padding:4px 0 4px 28px; position:relative; }
+  .ticks li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800; }
+  details.more { margin-top:10px; border-top:1px solid #eee; padding-top:10px; }
+  details.more summary { cursor:pointer; font-weight:600; font-size:15px; color:var(--green); }
   audio { width:100%; }
   section { padding:48px 0; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -72,16 +77,26 @@
 
 <div class="wrap hero">
   <div>
-    <h1>Offrez une chanson qui ne parle que de lui, d'elle, de vous.</h1>
+    <h1>Pour Noël, offrez-lui sa chanson. Avec son prénom dans le refrain.</h1>
     <a class="btn" style="margin-bottom:18px" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander ma chanson · 29 €</a>
-    <p class="lead">Racontez-nous vos souvenirs, ses petites manies, vos mots à vous. Nous en faisons une vraie chanson, avec son prénom dans le refrain, livrée en MP3 en 24 à 48 h. Le cadeau qui fait pleurer (de joie) sous le sapin.</p>
+    <ul class="ticks">
+      <li>Livrée par e-mail en 24 à 48 h, avant le réveillon</li>
+      <li>Écrite avec vos souvenirs, joyeuse ou tendre, à vous de choisir</li>
+      <li>Pas ravi ? Nous corrigeons gratuitement, sinon nous remboursons</li>
+    </ul>
     <p class="small" style="margin-top:12px"><a href="#tarifs">Voir les 3 formules (29 €, 39 €, 49 €)</a> · Livrée en 48 h, ou en 24 h dès 39 €</p>
     <p class="small">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
     <p class="small">Paiement sécurisé par Stripe · Livraison par e-mail · Chanson créée avec l'aide de l'intelligence artificielle et vérifiée par notre équipe</p>
   </div>
   <div class="player">
-    <h3>Écoutez 9 exemples</h3>
+    <h3>Écoutez : voici ce que vous offrez</h3>
     <p class="small" style="margin-top:0">Chansons de démonstration créées par nos soins, avec des prénoms fictifs.</p>
+    <div id="top3">
+      <div class="sample"><b>Papa Fred, le roi du barbecue</b><span>Pour un papa · funk festif</span><audio controls preload="metadata" src="audio/papa-fred.mp3"></audio></div>
+      <div class="sample"><b>Maman Nadia, la reine de chez nous</b><span>Pour une maman · disco pop</span><audio controls preload="metadata" src="audio/maman-nadia.mp3"></audio></div>
+      <div class="sample"><b>Mamie Colette, notre vedette</b><span>Pour une mamie · swing joyeux</span><audio controls preload="metadata" src="audio/mamie-colette.mp3"></audio></div>
+    </div>
+    <details class="more"><summary>Écouter 9 autres styles (ballade, rap, jazz, berceuse…)</summary>
     <div id="samples">
       <div class="sample"><b>Jeanne, la plus grande des grands</b><span>Pour une grand-mère · chanson française</span><audio controls preload="none" src="audio/jeanne.mp3"></audio></div>
       <div class="sample"><b>Papa Marc</b><span>Pour un papa · pop rock</span><audio controls preload="none" src="audio/papa-marc.mp3"></audio></div>
@@ -93,6 +108,7 @@
       <div class="sample"><b>Papi Robert</b><span>Pour un grand-père · guinguette</span><audio controls preload="none" src="audio/papi-robert.mp3"></audio></div>
       <div class="sample"><b>Nos 30 ans, Martine et Gérard</b><span>Pour des noces de perle · jazz</span><audio controls preload="none" src="audio/martine-et-gerard.mp3"></audio></div>
     </div>
+    </details>
     <p style="text-align:center;margin:18px 0 0"><a class="btn" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander la mienne · 29 €</a></p>
     <p class="small" style="text-align:center"><a href="#tarifs">ou comparer les 3 formules</a></p>
     <p class="small" style="text-align:center">En commandant, vous acceptez nos <a href="cgv.html">CGV</a> : la création commence dès le paiement et vous renoncez à votre droit de rétractation.</p>
@@ -104,7 +120,7 @@
     <div><b>Son prénom dans le refrain</b>Chanté, pas juste cité.</div>
     <div><b>Vos vrais souvenirs</b>Chaque couplet vient de ce que vous nous racontez.</div>
     <div><b>Écoutée avant l'envoi</b>Un humain vérifie paroles, prononciation et son.</div>
-    <div><b>Prénom mal prononcé ?</b>Nous corrigeons gratuitement, sur toutes les formules.</div>
+    <div><b>Pas ravi ?</b>Nous corrigeons gratuitement. Si cela ne va toujours pas, nous vous remboursons.</div>
   </div>
 </div></section>
 
