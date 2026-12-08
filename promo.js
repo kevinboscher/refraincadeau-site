@@ -14,4 +14,24 @@
   });
   var d = document.querySelector('.deadline');
   if (d) d.innerHTML = '<strong>Prix de Noël : dès 29 € jusqu\'à dimanche 13 décembre minuit, ensuite 34 €.</strong> Livraison garantie avant le réveillon.';
+
+  // Compte à rebours réel jusqu'à la hausse, sous chaque bouton d'achat principal.
+  var END = Date.parse('2026-12-13T23:59:00+01:00');
+  var spots = [];
+  document.querySelectorAll('.hero a.btn[href*="buy.stripe.com"], #tarifs h2').forEach(function (el) {
+    var p = document.createElement('p');
+    p.style.cssText = 'margin:-8px 0 16px;font-size:.95rem;font-weight:600;color:#b3261e';
+    if (el.tagName === 'H2') p.style.margin = '6px 0 14px';
+    el.insertAdjacentElement('afterend', p);
+    spots.push(p);
+  });
+  function tick() {
+    var ms = END - Date.now();
+    if (ms <= 0) { spots.forEach(function (p) { p.remove(); }); return; }
+    var j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), sec = Math.floor(ms % 6e4 / 1e3);
+    var t = (j ? j + ' j ' : '') + h + ' h ' + (m < 10 ? '0' : '') + m + ' min ' + (sec < 10 ? '0' : '') + sec + ' s';
+    spots.forEach(function (p) { p.textContent = '5 € de moins qu\'à partir de lundi. Il reste ' + t + '.'; });
+    setTimeout(tick, 1000);
+  }
+  tick();
 })();
