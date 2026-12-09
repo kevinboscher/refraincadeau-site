@@ -81,6 +81,7 @@
 <div class="wrap hero">
   <div>
     <h1>Pour Noël, offrez-lui sa chanson. Avec son prénom dans le refrain.</h1>
+    <button type="button" id="listen" style="display:block;width:100%;max-width:340px;margin:0 0 12px;padding:15px 20px;border-radius:12px;border:2px solid #1f4d3a;background:#fff;color:#1f4d3a;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-align:center">▶ Écouter un exemple</button>
     <a class="btn" style="margin-bottom:18px" href="https://buy.stripe.com/aFa28tc7u0ka7CifWFgfu00">Commander ma chanson · 29 €</a>
     <ul class="ticks">
       <li>Livrée par e-mail le jour même (commande avant 20 h)</li>
@@ -204,6 +205,22 @@ mais on rit quand même, c'est ça le bonheur.</div>
   <p>Chansons créées avec l'aide de l'intelligence artificielle. Retouche gratuite si quelque chose ne va pas.</p>
 </div></footer>
 <div class="stick"><a class="btn" href="#tarifs">Commander · dès 29 €</a></div>
+<script>
+(function () {
+  var b = document.getElementById('listen'); if (!b) return;
+  var q = location.search.toLowerCase();
+  var pick = /maman/.test(q) ? 'maman-nadia' : /mamie/.test(q) ? 'mamie-colette' : 'papa-v3';
+  var a = document.querySelector('#top3 audio[src*="' + pick + '"]') || document.querySelector('#top3 audio');
+  var label = a.parentNode.querySelector('b').textContent;
+  b.addEventListener('click', function () { if (a.paused) { a.play(); } else { a.pause(); } });
+  a.addEventListener('play', function () { b.textContent = '❚❚ ' + label; });
+  a.addEventListener('pause', function () { b.textContent = '▶ Reprendre l\'écoute'; });
+  // Un seul extrait à la fois.
+  document.addEventListener('play', function (e) {
+    document.querySelectorAll('audio').forEach(function (x) { if (x !== e.target) x.pause(); });
+  }, true);
+})();
+</script>
 <script src="promo.js"></script>
 <script src="mesure.js"></script>
 <script src="suivi.js" defer></script>
