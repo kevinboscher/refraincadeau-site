@@ -4,8 +4,10 @@
   var B = 'https://voeuxenmusique-studio.fr/m/ref/';
   // Origine de la visite, jointe à chaque évènement : publicité Meta, autre lien, ou accès direct.
   var SRC = (/fbclid=/.test(location.search) || /FBAN|FBAV|Instagram/.test(navigator.userAgent || '')) ? 'meta' : document.referrer ? 'lien' : 'direct';
+  // Annonce d'origine, si l'adresse la donne (utm_campaign), pour comparer les publicités entre elles.
+  var CAMP = (function () { var m = /[?&]utm_campaign=([a-z0-9_-]{1,30})/i.exec(location.search); return m ? '&a=' + m[1].toLowerCase() : ''; })();
   function hit(e, q, leaving) {
-    var u = B + e + '?' + (q ? q + '&' : '') + 's=' + SRC;
+    var u = B + e + '?' + (q ? q + '&' : '') + 's=' + SRC + CAMP;
     // Appel en image (éprouvé partout). Pour un clic qui quitte la page, fetch keepalive
     // pour que la requête parte quand même ; l'image sert de secours si fetch échoue.
     if (leaving && window.fetch) {
