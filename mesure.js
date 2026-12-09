@@ -2,7 +2,12 @@
    Compte seulement des totaux : pages vues, clics sur un bouton de commande, choix du bandeau cookies. */
 (function () {
   var B = 'https://voeuxenmusique-studio.fr/m/ref/';
-  function hit(e, q) { try { new Image().src = B + e + (q ? '?' + q : ''); } catch (x) {} }
+  function hit(e, q) {
+    var u = B + e + (q ? '?' + q : '');
+    // keepalive : la requête part même si la page est quittée aussitôt (clic vers le paiement).
+    try { fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit' }); }
+    catch (x) { try { new Image().src = u; } catch (y) {} }
+  }
   window.rcMesure = hit;
   if (/merci\.html$/.test(location.pathname)) hit('merci');
   else hit('vue', 'p=index');
