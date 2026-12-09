@@ -21,4 +21,16 @@
     var c = e.target.getAttribute && e.target.getAttribute('data-c');
     if (c === 'oui' || c === 'non') hit('cookies', 'c=' + c);
   }, true);
+  // Signes d'intérêt, comptés une fois par visite : écoute d'un extrait, défilement, 15 s passées sur la page.
+  var once = {};
+  function one(e, q) { if (!once[e]) { once[e] = 1; hit(e, q); } }
+  document.addEventListener('play', function () { one('ecoute'); }, true);
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    if (h.scrollTop + window.innerHeight > h.scrollHeight * 0.5) one('defile', 'p=50');
+  }, { passive: true });
+  setTimeout(function () { if (!document.hidden) one('reste', 't=15'); }, 15000);
+  // D'où vient la visite : publicité Meta (fbclid ou navigateur intégré) ou autre.
+  var ua = navigator.userAgent || '';
+  one('source', 's=' + (/fbclid=/.test(location.search) || /FBAN|FBAV|Instagram/.test(ua) ? 'meta' : document.referrer ? 'lien' : 'direct'));
 })();
