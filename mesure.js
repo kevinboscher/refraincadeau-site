@@ -4,11 +4,15 @@
   var B = 'https://voeuxenmusique-studio.fr/m/ref/';
   // Origine de la visite, jointe à chaque évènement : publicité Meta, autre lien, ou accès direct.
   var SRC = (/fbclid=/.test(location.search) || /FBAN|FBAV|Instagram/.test(navigator.userAgent || '')) ? 'meta' : document.referrer ? 'lien' : 'direct';
-  function hit(e, q) {
+  function hit(e, q, leaving) {
     var u = B + e + '?' + (q ? q + '&' : '') + 's=' + SRC;
-    // keepalive : la requête part même si la page est quittée aussitôt (clic vers le paiement).
-    try { fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit' }); }
-    catch (x) { try { new Image().src = u; } catch (y) {} }
+    // Appel en image (éprouvé partout). Pour un clic qui quitte la page, fetch keepalive
+    // pour que la requête parte quand même ; l'image sert de secours si fetch échoue.
+    if (leaving && window.fetch) {
+      try { fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () { new Image().src = u; }); return; }
+      catch (x) {}
+    }
+    try { new Image().src = u; } catch (y) {}
   }
   window.rcMesure = hit;
   if (/merci\.html$/.test(location.pathname)) hit('merci');
@@ -17,7 +21,7 @@
     var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
     if (a) {
       var f = a.href.indexOf('gfu01') > -1 ? '24h' : a.href.indexOf('gfu02') > -1 ? 'emotion' : 'essentielle';
-      hit('clic', 'f=' + f);
+      hit('clic', 'f=' + f, true);
       return;
     }
     var c = e.target.getAttribute && e.target.getAttribute('data-c');
