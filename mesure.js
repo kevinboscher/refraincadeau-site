@@ -2,8 +2,10 @@
    Compte seulement des totaux : pages vues, clics sur un bouton de commande, choix du bandeau cookies. */
 (function () {
   var B = 'https://voeuxenmusique-studio.fr/m/ref/';
+  // Origine de la visite, jointe à chaque évènement : publicité Meta, autre lien, ou accès direct.
+  var SRC = (/fbclid=/.test(location.search) || /FBAN|FBAV|Instagram/.test(navigator.userAgent || '')) ? 'meta' : document.referrer ? 'lien' : 'direct';
   function hit(e, q) {
-    var u = B + e + (q ? '?' + q : '');
+    var u = B + e + '?' + (q ? q + '&' : '') + 's=' + SRC;
     // keepalive : la requête part même si la page est quittée aussitôt (clic vers le paiement).
     try { fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit' }); }
     catch (x) { try { new Image().src = u; } catch (y) {} }
@@ -30,7 +32,4 @@
     if (h.scrollTop + window.innerHeight > h.scrollHeight * 0.5) one('defile', 'p=50');
   }, { passive: true });
   setTimeout(function () { if (!document.hidden) one('reste', 't=15'); }, 15000);
-  // D'où vient la visite : publicité Meta (fbclid ou navigateur intégré) ou autre.
-  var ua = navigator.userAgent || '';
-  one('source', 's=' + (/fbclid=/.test(location.search) || /FBAN|FBAV|Instagram/.test(ua) ? 'meta' : document.referrer ? 'lien' : 'direct'));
 })();
